@@ -1,12 +1,7 @@
 // 気象庁 area.json（https://www.jma.go.jp/bosai/common/const/area.json）の centers / offices から作成（2026-12-08 取得）
 // 58 の府県予報区を、地方（気象台の管区）ごとにまとめたもの
 
-/**
- * dataCode：予報の JSON が別の予報区にまとめられているもの。
- * 十勝地方は釧路・根室地方（014100）、奄美地方は鹿児島県（460100）の JSON に入っている（単独の JSON は 404）
- */
-export type Office = { code: string; name: string; dataCode?: string };
-export type Region = { name: string; offices: Office[] };
+import type { Office, Region } from './types';
 
 export const regions: Region[] = [
   {

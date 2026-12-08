@@ -1,5 +1,5 @@
 import NextLink from 'next/link';
-import type { SummaryItem } from '@/lib/jma/forecast';
+import type { SummaryItem } from '@/lib/jma/types';
 import { formatDate, tempLabel, weatherEmoji } from '@/lib/jma/format';
 
 // デジタル庁デザインシステムのカード作例 1（全体がリンクのカード）を参考にしたマークアップ

@@ -1,81 +1,21 @@
 import { cacheLife } from 'next/cache';
 
+import type {
+  AreaForecast,
+  DayWeather,
+  Forecast,
+  PointTemps,
+  RawShortTerm,
+  RawSummaryEntry,
+  RawWeekly,
+  SummaryItem,
+  WeekDay,
+} from './types';
+
 // 気象庁サイト（https://www.jma.go.jp/bosai/forecast/）が読み込んでいる JSON。
 // 公式に API として公開されているものではないため、形が予告なく変わる可能性がある。
-const BASE = 'https://www.jma.go.jp/bosai/forecast/data/forecast';
-
-type Area = { name: string; code: string };
-
-// ---- 気象庁 JSON の形（使う項目だけ） ----
-
-type RawTimeSeries<T> = { timeDefines: string[]; areas: (T & { area: Area })[] };
-
-type RawShortTerm = {
-  publishingOffice: string;
-  reportDatetime: string;
-  timeSeries: [
-    RawTimeSeries<{ weatherCodes: string[]; weathers: string[]; winds: string[] }>,
-    RawTimeSeries<{ pops: string[] }>,
-    RawTimeSeries<{ temps: string[] }>,
-  ];
-};
-
-type RawWeekly = {
-  publishingOffice: string;
-  reportDatetime: string;
-  timeSeries: [
-    RawTimeSeries<{ weatherCodes: string[]; pops: string[] }>,
-    RawTimeSeries<{ tempsMin: string[]; tempsMax: string[] }>,
-  ];
-};
-
-// 全国サマリ（010000.json）は、各 timeSeries の areas が配列ではなく 1 つのオブジェクト
-type Single<T> = T extends { timeSeries: infer S }
-  ? Omit<T, 'timeSeries'> & {
-      timeSeries: { [K in keyof S]: S[K] extends RawTimeSeries<infer A> ? { timeDefines: string[]; areas: A & { area: Area } } : never };
-    }
-  : never;
-
-type RawSummaryEntry = {
-  officeCode: string;
-  name: string;
-  srf: Single<RawShortTerm>;
-  week: Single<RawWeekly>;
-};
-
-// ---- 画面で使う形 ----
-
-export type DayWeather = { date: string; code: string; weather: string; wind: string };
-export type Pop = { time: string; pop: string };
-export type Temp = { time: string; temp: string };
-export type WeekDay = { date: string; code: string; pop: string; min: string; max: string };
-
-export type AreaForecast = {
-  area: Area;
-  days: DayWeather[];
-  pops: Pop[];
-};
-
-export type PointTemps = { point: Area; temps: Temp[] };
-
-export type Forecast = {
-  publishingOffice: string;
-  reportDatetime: string;
-  areas: AreaForecast[];
-  /** 気温は観測地点ごと。地域（areas）と 1 対 1 ではない（例：鹿児島県は 4 地域に 7 地点） */
-  temps: PointTemps[];
-  weeks: { area: Area; tempPoint?: Area; days: WeekDay[] }[];
-};
-
-export type SummaryItem = {
-  officeCode: string;
-  name: string;
-  reportDatetime: string;
-  today: DayWeather;
-  tomorrow?: DayWeather;
-  tempPoint?: Area;
-  temps: Temp[];
-};
+// 取得先は環境変数で差し替えられる（未設定なら気象庁の URL）
+const BASE = process.env.JMA_FORECAST_BASE_URL ?? 'https://www.jma.go.jp/bosai/forecast/data/forecast';
 
 const zip = <T,>(times: string[], values: string[], f: (time: string, v: string) => T) =>
   times.map((t, i) => f(t, values[i] ?? ''));

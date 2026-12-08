@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Noto_Sans_JP } from 'next/font/google';
 import NextLink from 'next/link';
 import { Attribution } from '@/components/weather/Attribution';
+import { SiteIcon } from '@/components/weather/SiteIcon';
 import './globals.css';
 
 // デジタル庁デザインシステムの指定フォント
@@ -19,7 +20,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className='min-h-full flex flex-col [font-family:var(--font-noto-sans-jp),sans-serif]'>
         <header className='border-b border-solid-gray-420 bg-white'>
           <div className='mx-auto max-w-5xl px-4 py-4'>
-            <NextLink href='/' className='text-std-24B-150 text-solid-gray-900 no-underline hover:underline'>
+            <NextLink
+              href='/'
+              className='inline-flex items-center gap-3 text-std-24B-150 text-solid-gray-900 no-underline hover:underline'
+            >
+              <SiteIcon className='size-10 shrink-0' />
               江坂のお天気（と全国）
             </NextLink>
           </div>

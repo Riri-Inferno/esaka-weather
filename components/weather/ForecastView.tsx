@@ -1,4 +1,4 @@
-import type { AreaForecast, Forecast } from '@/lib/jma/forecast';
+import type { AreaForecast, Forecast } from '@/lib/jma/types';
 import { formatDate, formatHour, formatReport, tempLabel, weatherEmoji, weatherLabel } from '@/lib/jma/format';
 import { Heading, HeadingTitle } from '@/components/dads/Heading';
 
