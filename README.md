@@ -8,12 +8,12 @@
   <p align="center">
     気象庁の天気予報を表示するだけの、AWS Amplify のデモ用 Web アプリ
     <br />
-    <a href="#ブログ記事"><strong>ブログ記事を読む »</strong></a>
+    <a href="https://dev.classmethod.jp/articles/amplify-gen3-cli-deploy-and-delete/"><strong>ブログ記事を読む »</strong></a>
   </p>
 </div>
 
 > [!NOTE]
-> このリポジトリは DevelopersIO のブログ記事の**付属品**です。記事の検証のために作ったもので、継続的なメンテナンスは予定していません。検証が終わったら、デプロイ先の環境は削除します。
+> このリポジトリは DevelopersIO のブログ記事の**付属品**です。記事の検証のために作ったもので、継続的なメンテナンスは予定していません。デプロイ先の環境は、検証のあとに削除しました。
 
 <details>
   <summary>目次</summary>
@@ -89,7 +89,7 @@ npm run dev
 
 ## Amplify へのデプロイ
 
-手順の詳細はブログ記事と、公式の [Tutorial: Deploy a website](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html) を参照してください。
+手順の詳細は[ブログ記事](https://dev.classmethod.jp/articles/amplify-gen3-cli-deploy-and-delete/)と、公式の [Tutorial: Deploy a website](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html) を参照してください。
 
 ```sh
 # 前提：AWS CLI v2（aws amplifygen3 が使える版）と AWS の認証情報
@@ -145,8 +145,7 @@ lib/jma/
 
 ## ブログ記事
 
-<!-- 公開したら URL を入れる -->
-（公開後にリンクを追加します）
+[re:Invent 2026で発表された新しいAWS Amplifyを試してみた | DevelopersIO](https://dev.classmethod.jp/articles/amplify-gen3-cli-deploy-and-delete/)
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
 
